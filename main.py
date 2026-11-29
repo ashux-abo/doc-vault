@@ -1,6 +1,13 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+import models
+from auth import router as auth_router
+from database import Base, engine
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Doc Vault")
+app.include_router(auth_router)
 
 @app.get("/health")
 def health():
