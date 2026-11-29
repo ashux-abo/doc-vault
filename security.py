@@ -12,6 +12,6 @@ def verify_password(password: str, hashed: str) -> bool:
     return bcrypt.checkpw(password.encode(), hashed.encode())
 
 def create_access_token(user_id: int) -> str:
-    expire = datetime(timezone.utc) + timedelta(minutes=settings.access_token_minute)
-    payload = {"sub": user_id, "exp":expire}
-    return jwt.encode(settings.secret_key, algorithm=settings.algorithm)
+    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_minute)
+    payload = {"sub": user_id, "exp": expire}
+    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)
