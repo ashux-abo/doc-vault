@@ -17,7 +17,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     )
 
     try:
-        payload = jwt.decode(settings.secret_key, algorithm=[settings.algorithm])
+        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
         user_id = int(payload["sub"])
     except(jwt.PyJWTError, KeyError, ValueError):
         raise credentials_error

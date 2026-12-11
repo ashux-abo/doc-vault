@@ -1,4 +1,8 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+from enums import FileStatus
 
 class UserCreate(BaseModel):
     email: EmailStr
@@ -13,3 +17,13 @@ class UserOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str
+
+class FileOut(BaseModel):
+    id: int
+    filename: str
+    size: int
+    content_type: str
+    status: FileStatus
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

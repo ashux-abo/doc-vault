@@ -38,6 +38,6 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
         )
     return Token(access_token=create_access_token(user.id), token_type="bearer")
 
-@router.get("me", response_model=UserOut)
+@router.get("/me", response_model=UserOut)
 def me(user: User = Depends(get_current_user)):
     return user
