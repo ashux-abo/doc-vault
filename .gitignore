@@ -1,6 +1,6 @@
 .venv
-.env
 *.db
 __pycache__/
 data/
-docs
+config.bat
+node_modules
