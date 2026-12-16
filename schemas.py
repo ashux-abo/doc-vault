@@ -27,3 +27,13 @@ class FileOut(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+class UploadUrlRequest(BaseModel):
+    filename: str = Field(min_length=1, max_length=255)
+    content_type: str = Field(min_length=1, max_length=255)
+    size: int = Field(gt=0, le=10 * 1024 * 1024)
+
+class UploadUrlResponse(BaseModel):
+    file_id: int
+    upload_url: str
+    expires_in: int
