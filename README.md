@@ -2,7 +2,7 @@
 
 A backend API for storing documents securely, where each user can only see their own files. Uploads go straight to S3 through presigned URLs, and an AWS Lambda function will process each upload automatically.
 
-Built with Python, FastAPI and SQL as a one-week backend project to practice authentication, database design, and core AWS services (S3, Lambda, IAM). It is developed locally against [Floci](https://floci.io), a free open-source AWS emulator, so it costs nothing to build and test.
+I'm building this with Python, FastAPI and SQL to learn authentication, database design, and core AWS services (S3, Lambda, IAM) by using them. I develop it locally against Floci, a free open-source AWS emulator, so it costs nothing to build and test.
 
 This is my first project using S3 and IAM, and I'm learning them as I build. I'm documenting the process in public, including the mistakes.
 
