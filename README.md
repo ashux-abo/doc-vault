@@ -218,3 +218,10 @@ Leave that terminal open while you work. Then open `http://127.0.0.1:8000/docs`.
 5. Check the Floci console. The object appears in the bucket under `<your user id>/<uuid>`.
 
 The API log will not show the upload, because the file went straight to S3. The database row stays `pending` until the Lambda is built.
+
+Security notes
+Never commit .env, AWS keys, or the local database file.
+The bucket stays private. All access goes through presigned URLs.
+Presigned URLs behave like temporary passwords. Never share real AWS ones publicly.
+JWTs are signed with HS256 and expire after 60 minutes by default.
+A 401 means "I don't know who you are" and a 403 means "I know you, but you're not allowed." Files that belong to someone else will return 404, so the API does not confirm which file ids exist.
