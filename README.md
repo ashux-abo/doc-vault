@@ -4,8 +4,6 @@ A backend API for storing documents securely, where each user can only see their
 
 I'm building this with Python, FastAPI and SQL to learn authentication, database design, and core AWS services (S3, Lambda, IAM) by using them. I develop it locally against Floci, a free open-source AWS emulator, so it costs nothing to build and test.
 
-This is my first project using S3 and IAM, and I'm learning them as I build. I'm documenting the process in public, including the mistakes.
-
 > **Status: work in progress.** Authentication and presigned uploads to S3 are working and tested locally. Download, list and delete endpoints, the Lambda, and IAM policies are next. See [Project status](#project-status).
 
 ## The problem
